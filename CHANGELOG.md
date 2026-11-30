@@ -3,6 +3,25 @@
 The list of commits in this changelog is automatically generated in the release process.
 The commits follow the Conventional Commit specification.
 
+## [0.6.0] - 2026-11-30
+
+### 🚀 Features
+
+- Ebable KeySource in SignCertificate (#40)
+- Add buf cli tool for compiling, linting, generating of code (#39)
+- SignData/Verify protobuf definition (#35)
+- Added payload field size limits as SSoT for validation (#37)
+
+### 🐛 Bug Fixes
+
+- Make CA certificate optional in SignCertificate (#45)
+- Adjust Go installation check (#41)
+- Allow aliases for sizes (#38)
+
+### 🚜 Refactor
+
+- Adjust SignCertificate protobuf message (#44)
+
 ## [0.5.0] - 2026-08-26
 
 ### 🚀 Features
