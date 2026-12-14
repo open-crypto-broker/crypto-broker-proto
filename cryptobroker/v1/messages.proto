@@ -66,8 +66,8 @@ enum SignOutputFormat {
 }
 
 // Output format for signatures produced by SignData and accepted by VerifyData.
-// SIGNATURE_FORMAT_CMS wraps the signature in an RFC 5652 CMS SignedData structure;
-// the other formats carry the bare signature value in the requested encoding.
+// SIGNATURE_FORMAT_CMS wraps the signature in an RFC 5652 CMS SignedData structure
+// (not yet supported); the other formats carry the bare signature value in the requested encoding.
 enum SignatureFormat {
   SIGNATURE_FORMAT_UNSPECIFIED = 0;
   SIGNATURE_FORMAT_RAW = 1;
@@ -132,10 +132,12 @@ message KeySource {
   }
 }
 
-// Signing key material for SignData/VerifyData.
-// Legacy and post-quantum modes use a single KeySource. Hybrid (composite)
-// mode uses two component keys via component_keys: the traditional key and the
-// ML-DSA key. For VerifyData the KeySource(s) carry the corresponding public keys.
+// Signing key material for SignCertificate, SignData and VerifyData.
+// All currently supported signature algorithms (e.g. ECDSA, ML-DSA) use a single
+// KeySource; the profile's SignatureAlgorithm entry is selected by the key's algorithm.
+// component_keys is reserved for composite (hybrid) signature algorithms, which bind
+// a traditional key and an ML-DSA key; these are not yet supported.
+// For VerifyData the KeySource(s) carry the corresponding public keys.
 message SignKeySource {
   oneof source {
     KeySource single = 1;
@@ -143,8 +145,8 @@ message SignKeySource {
   }
 }
 
-// Ordered list of component key sources for hybrid (composite) signing:
-// the traditional key followed by the ML-DSA key.
+// Ordered list of component key sources for composite (hybrid) signature algorithms:
+// the traditional key followed by the ML-DSA key. Not yet supported.
 message ComponentKeys {
   repeated KeySource keys = 1;
 }
