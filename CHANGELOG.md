@@ -3,6 +3,18 @@
 The list of commits in this changelog is automatically generated in the release process.
 The commits follow the Conventional Commit specification.
 
+## [0.6.1] - 2026-12-17
+
+### 🚀 Features
+
+- Pin internal workflows (#51)
+- Pin Taskfile version (#50)
+- Add output bytes field for SHAKE algorithms (#47)
+
+### 📚 Documentation
+
+- Update comments matching the implementation (#49)
+
 ## [0.6.0] - 2026-11-30
 
 ### 🚀 Features
